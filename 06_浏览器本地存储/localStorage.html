@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>localStorage</title>
+</head>
+
+<body>
+    <h1>localStorage</h1>
+    <!-- 按钮触发localStorage.setItem()方法保存数据 -->
+    <button onclick="savadata()">点我保存一个数据</button>
+    <!-- 按钮触发localStorage.getItem()方法读取数据 -->
+     <button onclick="getdata()">点我读取数据</button>
+     <!-- 按钮触发localStorage.removeItem()方法删除数据 -->
+      <button onclick="removeData()">点我删除数据</button>
+      <!-- 按钮触发localStorage.clear()方法清空数据 -->
+       <button onclick="clearData()">点我清空数据</button>
+    <script type="text/javascript">
+        const person={
+            name:"张三",
+            age:20,
+            sex:"男"
+        }
+        function savadata(){
+            localStorage.setItem("name","张三");
+           localStorage.setItem("person",JSON.stringify(person));
+        }
+        function getdata(){
+           console.log(localStorage.getItem("name"));
+            console.log(JSON.parse(localStorage.getItem("person")))
+        }
+        function removeData(){
+            localStorage.removeItem("name");
+            localStorage.removeItem("person");
+        }
+        function clearData(){
+            localStorage.clear();   
+        }
+    </script>
+</body>
+</html>
